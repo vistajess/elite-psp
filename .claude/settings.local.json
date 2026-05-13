@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\Projects\\\\elite-psp\")",
+      "Bash(pnpm add *)",
+      "Bash(pnpm check-copy *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm dev *)",
+      "Bash(timeout 8 bash -c 'until curl -s http://localhost:3000 > /dev/null 2>&1; do sleep 1; done; echo \"up\"')",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000/about)",
+      "Bash(curl -s http://localhost:3000/services)",
+      "Bash(curl -s http://localhost:3000/contact)",
+      "Bash(python3 -c \"import sys,re; body=sys.stdin.read\\(\\); matches=[m.group\\(\\) for m in re.finditer\\(r'.{40}sexual.{40}',body,re.I\\)]; [print\\(m\\) for m in matches]\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const m=d.match\\(/.{0,30}sexual.{0,60}/gi\\)||[]; m.forEach\\(x=>console.log\\(x\\)\\)\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:3000/services > /tmp/svc.html && grep -i \"What I don\" /tmp/svc.html | head -3)",
+      "Bash(curl -s http://localhost:3000/faq)",
+      "WebSearch",
+      "WebFetch(domain:unsplash.com)",
+      "Bash(npx cross-env *)",
+      "Bash(npx tsc *)",
+      "Bash(ls -la \"d:\\\\Projects\\\\elite-psp\\\\\")",
+      "Read(//d/Projects/**)",
+      "PowerShell(Get-ChildItem -Path \"d:\\\\Projects\\\\elite-psp\" -Force | Where-Object {$_.PSIsContainer} | Select-Object Name)"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

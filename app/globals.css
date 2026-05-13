@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color palette */
+  --color-canvas: #0b0b0c;
+  --color-surface: #141415;
+  --color-surface-2: #1e1e20;
+  --color-fg: #f2ede6;
+  --color-muted: #9a9a9a;
+  --color-accent: #c8a96a; /* default — overridden per-model via CSS var on <html> */
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 3.5rem;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection color */
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: 2px;
+}
+
+/* Section spacing utilities */
+.section-pad {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding-top: var(--spacing-section-sm);
+    padding-bottom: var(--spacing-section-sm);
+  }
+}
+
+/* Content width */
+.content-width {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Horizontal rule styled as accent divider */
+.accent-rule {
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+/* Hero scroll indicator animation */
+@keyframes hero-scroll-drop {
+  0%   { opacity: 0; transform: translateY(-6px); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* Marquee (text strip) animation */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Hide scrollbar (used on horizontal gallery strip) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hover underline slide-in (used on text links) */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-accent);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* MDX prose styles */
+.prose-dark {
+  color: var(--color-fg);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+
+.prose-dark p {
+  margin-bottom: 1.25em;
+}
+
+.prose-dark p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-dark strong {
+  color: var(--color-fg);
+  font-weight: 500;
+}
+
+.prose-dark em {
+  font-style: italic;
+  color: color-mix(in srgb, var(--color-fg) 85%, var(--color-accent));
+}
