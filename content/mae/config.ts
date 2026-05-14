@@ -1,13 +1,15 @@
 import type { ModelConfig } from "@/lib/types";
+import { Theme, Template } from "@/lib/types";
 
 export const config: ModelConfig = {
   slug: "mae",
   name: "Mae",
   age: 26,
-  city: "Lisbon",
+  city: "Taguig City, Philippines",
   languages: ["English", "Portuguese", "French"],
   tagline: "Quiet evenings, considered company.",
-  accentHex: "#C8A96A",
+  theme: Theme.frost,
+  template: Template.boudoir,
   availability: "Weekends & weekday evenings",
 
   // PLACEHOLDER IMAGES — replace with real photos in /public/models/mae/

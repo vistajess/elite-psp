@@ -24,6 +24,23 @@ const TestimonialSchema = z.object({
   quote: z.string(),
 });
 
+export enum Theme {
+  champagne = "champagne",
+  petal     = "petal",
+  frost     = "frost",
+  ember     = "ember",
+  sage      = "sage",
+}
+
+export enum Template {
+  editorial  = "editorial",
+  minimal    = "minimal",
+  cinematic  = "cinematic",
+  boudoir    = "boudoir",
+  couture    = "couture",
+  noir       = "noir",
+}
+
 export const ModelConfigSchema = z.object({
   slug: z.string().min(1),
   name: z.string().min(1),
@@ -31,7 +48,9 @@ export const ModelConfigSchema = z.object({
   city: z.string().min(1),
   languages: z.array(z.string()).min(1),
   tagline: z.string().min(1),
-  accentHex: z.string().default("#C8A96A"),
+  theme:    z.nativeEnum(Theme).default(Theme.champagne),
+  template: z.nativeEnum(Template).default(Template.editorial),
+  accentHex: z.string().optional(),
   availability: z.string(),
   hero: PhotoSchema,
   gallery: z.array(PhotoSchema).min(1).max(20),

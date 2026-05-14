@@ -89,6 +89,25 @@ body {
   to   { transform: translateX(-50%); }
 }
 
+/* Cinematic: ghost name slow drift */
+@keyframes ghost-drift {
+  0%,  100% { transform: translate(0, 0); }
+  30%        { transform: translate(-10px, -5px); }
+  70%        { transform: translate(8px, 6px); }
+}
+
+/* Minimal: accent border slide-in (left edge) */
+@keyframes border-slide {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* Cinematic: subtle name letter-spacing reveal */
+@keyframes name-breathe {
+  0%, 100% { letter-spacing: 0.32em; opacity: 0.92; }
+  50%       { letter-spacing: 0.38em; opacity: 1; }
+}
+
 /* Hide scrollbar (used on horizontal gallery strip) */
 .scrollbar-none {
   scrollbar-width: none;
