@@ -5,6 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { model } from "@/lib/model";
 import { getMDXComponents } from "@/components/mdx-components";
 import { CTAButtons } from "@/components/CTAButtons";
+import { PageHeader } from "@/components/PageHeader";
 
 export const metadata = {
   title: `About ${model.name}`,
@@ -15,21 +16,8 @@ export default function AboutPage() {
   const bioSource = fs.readFileSync(bioPath, "utf-8");
 
   return (
-    <div className="pt-24">
-      {/* Page header */}
-      <div className="section-pad pb-0">
-        <div className="content-width">
-          <p
-            className="text-xs uppercase tracking-[0.25em] font-sans mb-4"
-            style={{ color: "var(--color-accent)" }}
-          >
-            About me
-          </p>
-          <h1 className="font-display text-5xl md:text-7xl text-fg font-light">
-            {model.name}
-          </h1>
-        </div>
-      </div>
+    <>
+      <PageHeader label="About me" title={model.name} photo={model.gallery[0]} />
 
       {/* Bio + photo */}
       <section className="section-pad">
@@ -37,7 +25,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
             {/* Photo */}
             {model.gallery[0] && (
-              <div className="relative aspect-3/4 md:aspect-auto md:h-[600px] overflow-hidden">
+              <div className="relative min-h-[55vw] md:h-150 overflow-hidden">
                 <Image
                   src={model.gallery[0].src}
                   alt={model.gallery[0].alt || model.name}
@@ -63,8 +51,7 @@ export default function AboutPage() {
       <section
         className="section-pad border-t"
         style={{
-          borderColor:
-            "color-mix(in srgb, var(--color-accent) 12%, transparent)",
+          borderColor: "color-mix(in srgb, var(--color-accent) 12%, transparent)",
         }}
       >
         <div className="content-width">
@@ -128,6 +115,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

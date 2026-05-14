@@ -1,6 +1,7 @@
 import { model } from "@/lib/model";
-import { ServicesList } from "@/components/ServicesList";
 import { CTAButtons } from "@/components/CTAButtons";
+import { PageHeader } from "@/components/PageHeader";
+import { ServicesBlock } from "@/components/ServicesBlock";
 
 export const metadata = {
   title: `Services & Rates — ${model.name}`,
@@ -8,39 +9,16 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="pt-24">
-      {/* Page header */}
-      <div className="section-pad pb-0">
-        <div className="content-width">
-          <p
-            className="text-xs uppercase tracking-[0.25em] font-sans mb-4"
-            style={{ color: "var(--color-accent)" }}
-          >
-            Services & rates
-          </p>
-          <h1 className="font-display text-5xl md:text-7xl text-fg font-light mb-4">
-            What I offer
-          </h1>
-          <p className="text-muted max-w-xl leading-relaxed">
-            All services listed below are social companionship. Every booking
-            requires a brief screening and a deposit to confirm.
-          </p>
-        </div>
-      </div>
+    <>
+      <PageHeader label="Services & rates" title="What I offer" />
 
-      {/* Services list */}
-      <section className="section-pad">
-        <div className="content-width max-w-3xl">
-          <ServicesList model={model} />
-        </div>
-      </section>
+      <ServicesBlock />
 
       {/* How booking works */}
       <section
         className="section-pad border-t"
         style={{
-          borderColor:
-            "color-mix(in srgb, var(--color-accent) 12%, transparent)",
+          borderColor: "color-mix(in srgb, var(--color-accent) 12%, transparent)",
         }}
       >
         <div className="content-width max-w-3xl">
@@ -94,6 +72,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

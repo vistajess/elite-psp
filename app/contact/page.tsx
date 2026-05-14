@@ -1,6 +1,7 @@
 import { model } from "@/lib/model";
 import { CTAButtons } from "@/components/CTAButtons";
 import Link from "next/link";
+import { PageHeader } from "@/components/PageHeader";
 
 export const metadata = {
   title: `Book ${model.name}`,
@@ -8,21 +9,8 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-24">
-      {/* Page header */}
-      <div className="section-pad pb-0">
-        <div className="content-width">
-          <p
-            className="text-xs uppercase tracking-[0.25em] font-sans mb-4"
-            style={{ color: "var(--color-accent)" }}
-          >
-            Get in touch
-          </p>
-          <h1 className="font-display text-5xl md:text-7xl text-fg font-light">
-            Book {model.name}
-          </h1>
-        </div>
-      </div>
+    <>
+      <PageHeader label="Get in touch" title={`Book ${model.name}`} />
 
       {/* Contact section */}
       <section className="section-pad">
@@ -73,8 +61,7 @@ export default function ContactPage() {
               <div
                 className="mt-6 pt-6"
                 style={{
-                  borderTop:
-                    "1px solid color-mix(in srgb, var(--color-accent) 15%, transparent)",
+                  borderTop: "1px solid color-mix(in srgb, var(--color-accent) 15%, transparent)",
                 }}
               >
                 <p className="text-xs text-muted leading-relaxed">
@@ -91,8 +78,7 @@ export default function ContactPage() {
       <section
         className="section-pad border-t"
         style={{
-          borderColor:
-            "color-mix(in srgb, var(--color-accent) 12%, transparent)",
+          borderColor: "color-mix(in srgb, var(--color-accent) 12%, transparent)",
         }}
       >
         <div className="content-width max-w-2xl">
@@ -112,6 +98,6 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
-    </div>
+    </>
   );
 }
