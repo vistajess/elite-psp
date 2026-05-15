@@ -1,6 +1,7 @@
-import { getModel, getModelSlug } from "@/lib/model";
+import { getModel, getModelSlug, getFeaturedModels } from "@/lib/model";
 import { TEMPLATES } from "@/components/templates/registry";
 import { renderBioHtml } from "@/lib/bio";
+import { MarketingHome } from "@/components/marketing/MarketingHome";
 
 function getBioExcerpt(bioJson: unknown): string {
   if (!bioJson) return "";
@@ -15,7 +16,10 @@ function getBioExcerpt(bioJson: unknown): string {
 
 export default async function HomePage() {
   const slug = await getModelSlug();
-  if (!slug) return null;
+  if (!slug) {
+    const companions = await getFeaturedModels(3);
+    return <MarketingHome companions={companions} />;
+  }
   const model = await getModel(slug);
   const bioExcerpt = getBioExcerpt(model.bioJson);
   const Home = TEMPLATES[model.template].Home;

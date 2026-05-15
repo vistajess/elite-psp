@@ -119,9 +119,33 @@ export default async function SiteLayout({
   const slug = await getModelSlug();
 
   if (!slug) {
+    const fontClasses = [
+      cormorant.variable,
+      inter.variable,
+      raleway.variable,
+      dmSans.variable,
+      playfair.variable,
+      montserrat.variable,
+    ].join(" ");
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        <p className="text-sm opacity-50">No model specified.</p>
+      <div
+        className={`${fontClasses} min-h-screen flex flex-col antialiased`}
+        style={
+          {
+            "--color-canvas":    "#0b0b0c",
+            "--color-surface":   "#141415",
+            "--color-surface-2": "#1e1e20",
+            "--color-fg":        "#f2ede6",
+            "--color-muted":     "#9a9a9a",
+            "--color-accent":    "#c8a96a",
+            "--font-display":    `var(--font-cormorant), "Palatino Linotype", Georgia, serif`,
+            "--font-sans":       `var(--font-inter), system-ui, sans-serif`,
+            backgroundColor: "var(--color-canvas)",
+            color: "var(--color-fg)",
+          } as React.CSSProperties
+        }
+      >
+        <main className="flex-1">{children}</main>
       </div>
     );
   }

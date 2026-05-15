@@ -101,4 +101,50 @@ export async function getModelSlug(): Promise<string | null> {
   return h.get("x-model-slug");
 }
 
+export interface FeaturedModel {
+  slug: string;
+  name: string;
+  city: string;
+  languages: string[];
+  heroSrc: string;
+  heroAlt: string;
+}
+
+async function fetchFeaturedModelsFromDb(limit: number): Promise<FeaturedModel[]> {
+  const supabase = createSupabaseServiceClient();
+  const { data, error } = await supabase
+    .from("models")
+    .select("slug, name, city, languages, hero")
+    .limit(limit);
+
+  if (error || !data) return [];
+
+  return Promise.all(
+    data.map(async (row) => {
+      const hero = row.hero as DbPhoto;
+      const heroSrc = await resolveUrl(supabase, hero?.path ?? "");
+      return {
+        slug: row.slug as string,
+        name: row.name as string,
+        city: row.city as string,
+        languages: (row.languages as string[]) ?? [],
+        heroSrc,
+        heroAlt: (hero?.alt as string) || (row.name as string),
+      };
+    })
+  );
+}
+
+export async function getFeaturedModels(limit = 3): Promise<FeaturedModel[]> {
+  try {
+    return unstable_cache(
+      () => fetchFeaturedModelsFromDb(limit),
+      ["featured-models", String(limit)],
+      { tags: ["featured-models"] }
+    )();
+  } catch {
+    return [];
+  }
+}
+
 export { revalidateTag };

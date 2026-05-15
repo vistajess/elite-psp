@@ -108,6 +108,35 @@ body {
   50%       { letter-spacing: 0.38em; opacity: 1; }
 }
 
+@keyframes aurora-drift {
+  0%   { transform: translate(0%,   0%)   scale(1);    }
+  25%  { transform: translate(4%,  -5%)   scale(1.06); }
+  50%  { transform: translate(-3%,  4%)   scale(0.97); }
+  75%  { transform: translate(5%,   2%)   scale(1.04); }
+  100% { transform: translate(0%,   0%)   scale(1);    }
+}
+
+/* Page enter — hero fades up from dark on load */
+@keyframes page-enter {
+  0%   { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Hero image slow Ken Burns drift */
+@keyframes ken-burns {
+  0%   { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Marketing nav link hover */
+.mkt-nav-link {
+  color: color-mix(in srgb, var(--color-fg) 48%, transparent);
+  transition: color 0.35s ease;
+}
+.mkt-nav-link:hover {
+  color: var(--color-fg);
+}
+
 /* Hide scrollbar (used on horizontal gallery strip) */
 .scrollbar-none {
   scrollbar-width: none;

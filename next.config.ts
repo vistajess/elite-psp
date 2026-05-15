@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         hostname: "vplipqzmgtkvsykbtsrn.supabase.co",
         pathname: "/storage/v1/**",
       },
+      {
+        // Pexels CDN — marketing page imagery
+        protocol: "https",
+        hostname: "images.pexels.com",
+      },
     ],
   },
 };

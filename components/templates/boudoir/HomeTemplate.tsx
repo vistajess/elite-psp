@@ -1,14 +1,20 @@
-/**
- * Boudoir template — Cormorant Garamond + DM Sans.
- * Aesthetic: intimate, warm, personal — a private portfolio, not a magazine.
- * Interactions: soft overlays, gentle scale, warm ornamental dividers.
- */
 import Image from "next/image";
 import Link from "next/link";
 import type { ModelConfig } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { CTAButtons } from "@/components/CTAButtons";
 import { FadeIn } from "@/components/FadeIn";
+
+function OrnamentalDot() {
+  return (
+    <span
+      className="shrink-0"
+      style={{ color: "color-mix(in srgb, var(--color-accent) 35%, transparent)", fontSize: "7px" }}
+    >
+      ◆
+    </span>
+  );
+}
 
 export function BoudoirHome({
   model,
@@ -21,277 +27,333 @@ export function BoudoirHome({
 
   return (
     <>
-      {/* ── 1. HERO — warm candlelight glow, centered italic name ── */}
-      <section className="relative h-screen min-h-175 flex flex-col items-center justify-center overflow-hidden">
+      {/* ── 1. HERO — asymmetric, name anchored bottom-left ── */}
+      <section className="relative h-screen min-h-160 overflow-hidden">
         <Image
           src={model.hero.src}
           alt={model.hero.alt}
           fill
           priority
-          className="object-cover scale-[1.02] transition-transform duration-4000 hover:scale-100"
-          style={{ objectPosition: "50% 18%" }}
+          className="object-cover"
+          style={{ objectPosition: "55% 15%", transform: "scale(1.02)" }}
           sizes="100vw"
         />
-        {/* Warm radial glow — light center, dark edges (candlelight) */}
+
+        {/* Gradient: soft center, dark bottom-left anchor for text */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 85% 90% at 50% 42%, rgba(11,11,12,0.1) 0%, rgba(11,11,12,0.7) 62%, rgba(11,11,12,0.97) 100%)",
+              "linear-gradient(to top, rgba(11,11,12,0.96) 0%, rgba(11,11,12,0.45) 38%, rgba(11,11,12,0.08) 70%, transparent 100%)",
           }}
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, rgba(11,11,12,1) 0%, transparent 32%)" }}
+          style={{
+            background:
+              "linear-gradient(to right, rgba(11,11,12,0.52) 0%, transparent 55%)",
+          }}
         />
 
-        <div className="relative text-center px-6 select-none pointer-events-none">
-          {/* Ornamental rule + city */}
-          <div className="flex items-center justify-center gap-5 mb-8">
-            <div
-              className="h-px w-14 flex-none"
-              style={{ background: "linear-gradient(to right, transparent, var(--color-accent))", opacity: 0.42 }}
-            />
-            <p
-              className="font-sans uppercase"
-              style={{ fontSize: "9px", letterSpacing: "0.72em", color: "color-mix(in srgb, var(--color-accent) 58%, transparent)" }}
-            >
-              {model.city}
-            </p>
-            <div
-              className="h-px w-14 flex-none"
-              style={{ background: "linear-gradient(to left, transparent, var(--color-accent))", opacity: 0.42 }}
-            />
-          </div>
-
-          <h1
-            className="font-display italic font-light text-fg leading-none mb-7"
-            style={{ fontSize: "clamp(4.5rem, 12vw, 10rem)" }}
-          >
-            {model.name}
-          </h1>
-
+        {/* Top-left: city label */}
+        <div className="absolute top-10 left-8 md:left-14 flex items-center gap-4">
+          <div
+            className="h-px w-8 flex-none"
+            style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 48%, transparent))" }}
+          />
           <p
-            className="font-display italic font-light text-muted/50"
-            style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.15rem)" }}
+            className="font-sans uppercase"
+            style={{ fontSize: "9px", letterSpacing: "0.6em", color: "color-mix(in srgb, var(--color-accent) 55%, transparent)" }}
+          >
+            {model.city}
+          </p>
+        </div>
+
+        {/* Thin vertical ornament bar — far right */}
+        <div
+          className="absolute top-0 bottom-0 right-10 w-px hidden md:block pointer-events-none"
+          style={{ background: "linear-gradient(to bottom, transparent 10%, color-mix(in srgb, var(--color-accent) 14%, transparent) 50%, transparent 90%)" }}
+        />
+
+        {/* Bottom-left: name + tagline */}
+        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-14 pb-10 md:pb-14">
+          <p
+            className="font-display italic font-light mb-3 select-none"
+            style={{ fontSize: "clamp(0.85rem, 1.3vw, 1rem)", color: "color-mix(in srgb, var(--color-fg) 42%, transparent)", letterSpacing: "0.02em" }}
           >
             {model.tagline}
           </p>
-        </div>
-
-        <div className="absolute bottom-12 left-0 right-0 flex flex-col items-center gap-4">
-          <CTAButtons contact={model.contact} size="md" />
-          <p
-            className="font-sans uppercase"
-            style={{ fontSize: "9px", letterSpacing: "0.5em", color: "rgba(154,154,154,0.22)" }}
+          <h1
+            className="font-display italic font-light text-fg leading-none mb-8 select-none"
+            style={{ fontSize: "clamp(4.5rem, 12vw, 10rem)", letterSpacing: "-0.02em" }}
           >
-            18+ · By appointment only
-          </p>
+            {model.name}
+          </h1>
+          <div className="flex items-center gap-6 flex-wrap">
+            <CTAButtons contact={model.contact} size="md" />
+            <p
+              className="font-sans uppercase"
+              style={{ fontSize: "9px", letterSpacing: "0.42em", color: "rgba(154,154,154,0.3)" }}
+            >
+              18+ · By appointment
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ── 2. BIO QUOTE — centered, ornamental dividers ─────────── */}
+      {/* ── 2. DATA STRIP — city · age · languages ── */}
+      <section
+        style={{ backgroundColor: "var(--color-surface)", borderBottom: "1px solid color-mix(in srgb, var(--color-accent) 8%, transparent)" }}
+      >
+        <div
+          className="content-width flex flex-wrap items-center gap-4 py-5"
+          style={{ minHeight: "3.5rem" }}
+        >
+          {[
+            model.city,
+            `${model.age} years`,
+            ...model.languages,
+            model.availability,
+          ].map((item, i, arr) => (
+            <span key={i} className="flex items-center gap-4">
+              <span
+                className="font-sans uppercase"
+                style={{ fontSize: "9px", letterSpacing: "0.38em", color: "color-mix(in srgb, var(--color-muted) 55%, transparent)" }}
+              >
+                {item}
+              </span>
+              {i < arr.length - 1 && <OrnamentalDot />}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 3. PULL QUOTE — editorial full-width ── */}
       {bioExcerpt && (
-        <section className="section-pad" style={{ backgroundColor: "var(--color-surface)" }}>
-          <div className="content-width max-w-3xl mx-auto text-center">
+        <section className="section-pad">
+          <div className="content-width max-w-4xl mx-auto">
             <FadeIn>
-              <div className="flex items-center justify-center gap-6 mb-9">
+              <div
+                className="flex items-start gap-6 md:gap-10 mb-10"
+              >
                 <div
-                  className="h-px flex-1"
-                  style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
+                  className="h-px mt-6 flex-none w-14 hidden md:block"
+                  style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 30%, transparent)" }}
                 />
-                <span className="font-sans" style={{ color: "color-mix(in srgb, var(--color-accent) 32%, transparent)", fontSize: "8px" }}>◆</span>
-                <div
-                  className="h-px flex-1"
-                  style={{ background: "linear-gradient(to left, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
-                />
+                <p
+                  className="font-display italic font-light text-fg leading-[1.65]"
+                  style={{ fontSize: "clamp(1.45rem, 2.8vw, 2.2rem)" }}
+                >
+                  &ldquo;{bioExcerpt}&rdquo;
+                </p>
               </div>
 
-              <p
-                className="font-display italic font-light text-fg/82 leading-[1.72]"
-                style={{ fontSize: "clamp(1.35rem, 2.8vw, 2.1rem)" }}
-              >
-                &ldquo;{bioExcerpt}&rdquo;
-              </p>
-
-              <div className="flex items-center justify-center gap-6 mt-9">
+              <div className="flex items-center gap-6 pl-0 md:pl-20">
                 <div
-                  className="h-px flex-1"
-                  style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
+                  className="h-px flex-none w-6"
+                  style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 35%, transparent)" }}
                 />
                 <Link
                   href="/about"
                   className="link-underline font-sans uppercase"
                   style={{ fontSize: "9px", letterSpacing: "0.38em", color: "var(--color-accent)" }}
                 >
-                  Read more
+                  Full biography
                 </Link>
-                <div
-                  className="h-px flex-1"
-                  style={{ background: "linear-gradient(to left, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
-                />
               </div>
             </FadeIn>
           </div>
         </section>
       )}
 
-      {/* ── 3. ABOUT — photo left, warm blend, text right ────────── */}
-      <section className="grid grid-cols-1 md:grid-cols-2">
-        {/* Photo */}
-        <div className="relative min-h-[55vw] md:min-h-140 overflow-hidden">
-          <Image
-            src={model.gallery[0]?.src ?? model.hero.src}
-            alt={model.name}
-            fill
-            className="object-cover transition-transform duration-2200 hover:scale-[1.04]"
-            style={{ objectPosition: "55% 15%" }}
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-          {/* Warm blend toward the text panel */}
-          <div
-            className="absolute inset-0 hidden md:block"
-            style={{ background: "linear-gradient(to right, transparent 55%, var(--color-surface) 100%)" }}
-          />
-        </div>
+      {/* ── 4. PORTRAIT FEATURE — asymmetric photo + about info ── */}
+      <section
+        className="section-pad"
+        style={{ backgroundColor: "var(--color-surface)" }}
+      >
+        <div className="content-width">
+          <div className="grid grid-cols-1 md:grid-cols-[5fr_4fr] gap-12 md:gap-20 items-center">
 
-        {/* Text */}
-        <div
-          className="flex flex-col justify-center px-8 md:px-12 lg:px-16 py-16 md:py-24"
-          style={{ backgroundColor: "var(--color-surface)" }}
-        >
-          <FadeIn>
-            <p
-              className="font-sans uppercase mb-4"
-              style={{ fontSize: "9px", letterSpacing: "0.55em", color: "var(--color-accent)" }}
-            >
-              About me
-            </p>
+            {/* Left: refined text block */}
+            <FadeIn>
+              <p
+                className="font-sans uppercase mb-5"
+                style={{ fontSize: "9px", letterSpacing: "0.55em", color: "var(--color-accent)" }}
+              >
+                About me
+              </p>
+              <h2
+                className="font-display italic font-light text-fg leading-none mb-8"
+                style={{ fontSize: "clamp(3rem, 7vw, 6rem)", letterSpacing: "-0.025em" }}
+              >
+                {model.name}
+              </h2>
 
-            <h2
-              className="font-display italic font-light text-fg leading-tight mb-5"
-              style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.5rem)" }}
-            >
-              {model.name}
-            </h2>
+              {/* Dot-leader stats */}
+              <div className="space-y-4 mb-10">
+                {[
+                  { label: "Based in", value: model.city },
+                  { label: "Languages", value: model.languages.join(", ") },
+                  { label: "Available", value: model.availability },
+                ].map(({ label, value }) => (
+                  <div key={label} className="flex items-end gap-2">
+                    <span
+                      className="font-sans uppercase shrink-0"
+                      style={{ fontSize: "9px", letterSpacing: "0.22em", color: "color-mix(in srgb, var(--color-muted) 55%, transparent)" }}
+                    >
+                      {label}
+                    </span>
+                    <span
+                      className="flex-1 mb-0.5"
+                      style={{ borderBottom: "1px dotted color-mix(in srgb, var(--color-accent) 18%, transparent)" }}
+                    />
+                    <span
+                      className="font-sans shrink-0"
+                      style={{ fontSize: "0.875rem", color: "var(--color-fg)" }}
+                    >
+                      {value}
+                    </span>
+                  </div>
+                ))}
+              </div>
 
-            <div
-              className="mb-7"
-              style={{ width: "30px", height: "1px", backgroundColor: "var(--color-accent)", opacity: 0.48 }}
-            />
+              <Link
+                href="/about"
+                className="link-underline font-sans uppercase"
+                style={{ fontSize: "9px", letterSpacing: "0.3em", color: "var(--color-accent)" }}
+              >
+                Read more →
+              </Link>
+            </FadeIn>
 
-            <div className="flex flex-wrap gap-2 mb-8">
-              {[`${model.age}`, model.city, ...model.languages].map((tag) => (
-                <span
-                  key={tag}
-                  className="font-sans uppercase text-muted/45 px-3 py-1"
-                  style={{
-                    fontSize: "9px",
-                    letterSpacing: "0.18em",
-                    border: "1px solid color-mix(in srgb, var(--color-accent) 15%, transparent)",
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <Link
-              href="/about"
-              className="link-underline font-sans uppercase"
-              style={{ fontSize: "9px", letterSpacing: "0.3em", color: "var(--color-accent)" }}
-            >
-              Full biography →
-            </Link>
-          </FadeIn>
+            {/* Right: portrait with soft vignette */}
+            <FadeIn delay={80}>
+              {model.gallery[0] && (
+                <div className="relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
+                  <Image
+                    src={model.gallery[0].src}
+                    alt={model.name}
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: "55% 15%" }}
+                    sizes="(max-width: 768px) 100vw, 42vw"
+                  />
+                  {/* Soft vignette */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: "radial-gradient(ellipse at center, transparent 55%, rgba(11,11,12,0.38) 100%)",
+                    }}
+                  />
+                  {/* Bottom accent line */}
+                  <div
+                    className="absolute bottom-0 left-0 right-0 h-px"
+                    style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 28%, transparent)" }}
+                  />
+                </div>
+              )}
+            </FadeIn>
+          </div>
         </div>
       </section>
 
-      {/* ── 4. SERVICES — 2-col warm cards with growing accent line ─ */}
+      {/* ── 5. SERVICES — tabular row layout ── */}
       <section className="section-pad">
         <div className="content-width">
           <FadeIn>
-            <div className="text-center mb-12">
+            <div className="flex items-baseline justify-between mb-10"
+              style={{ borderBottom: "1px solid color-mix(in srgb, var(--color-accent) 10%, transparent)", paddingBottom: "1.25rem" }}>
               <p
-                className="font-sans uppercase mb-3"
+                className="font-sans uppercase"
                 style={{ fontSize: "9px", letterSpacing: "0.55em", color: "var(--color-accent)" }}
               >
                 Services
               </p>
               <p
-                className="font-display italic font-light text-muted/50"
-                style={{ fontSize: "clamp(0.9rem, 1.3vw, 1rem)" }}
+                className="font-display italic font-light"
+                style={{ fontSize: "clamp(0.85rem, 1.2vw, 1rem)", color: "color-mix(in srgb, var(--color-muted) 48%, transparent)" }}
               >
-                Thoughtfully offered, clearly defined.
+                Thoughtfully offered.
               </p>
             </div>
           </FadeIn>
 
-          <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-px"
-            style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 7%, transparent)" }}
-          >
+          <div className="space-y-0">
             {model.services.map((s, i) => (
-              <FadeIn key={i} delay={i * 100}>
+              <FadeIn key={i} delay={i * 80}>
                 <Link
                   href="/services"
-                  className="group flex flex-col p-8 md:p-10 transition-colors duration-300"
-                  style={{ backgroundColor: "var(--color-surface)" }}
+                  className="group flex items-center gap-4 py-6"
+                  style={{ borderBottom: "1px solid color-mix(in srgb, var(--color-accent) 7%, transparent)" }}
                 >
-                  {/* Warm accent line that grows on hover */}
-                  <div
-                    className="h-px mb-8 transition-all duration-500 group-hover:w-16"
-                    style={{ width: "28px", backgroundColor: "var(--color-accent)", opacity: 0.52 }}
-                  />
+                  {/* Number */}
+                  <span
+                    className="font-display italic font-light shrink-0 select-none"
+                    style={{
+                      fontSize: "0.8rem",
+                      color: "color-mix(in srgb, var(--color-accent) 32%, transparent)",
+                      minWidth: "1.75rem",
+                    }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
 
+                  {/* Title */}
                   <h3
-                    className="font-display italic font-light text-fg leading-snug mb-3"
-                    style={{ fontSize: "clamp(1.2rem, 1.9vw, 1.55rem)" }}
+                    className="font-display italic font-light text-fg group-hover:text-fg/90 transition-colors shrink-0"
+                    style={{ fontSize: "clamp(1.05rem, 1.6vw, 1.35rem)" }}
                   >
                     {s.title}
                   </h3>
 
-                  {s.description && (
-                    <p className="font-sans text-muted/45 text-sm leading-relaxed mb-6 flex-1 group-hover:text-muted/65 transition-colors">
-                      {s.description}
-                    </p>
-                  )}
+                  {/* Dot leader */}
+                  <div
+                    className="flex-1 mx-4"
+                    style={{ borderBottom: "1px dotted color-mix(in srgb, var(--color-accent) 14%, transparent)" }}
+                  />
 
-                  <div className="mt-auto">
-                    <p
+                  {/* Price */}
+                  <div className="text-right shrink-0">
+                    <span
                       className="font-display font-light"
-                      style={{ fontSize: "clamp(1rem, 1.5vw, 1.25rem)", color: "var(--color-accent)" }}
+                      style={{ fontSize: "clamp(0.95rem, 1.4vw, 1.2rem)", color: "var(--color-accent)" }}
                     >
-                      from {formatPrice(s.from, s.currency)}
-                    </p>
-                    <p className="font-sans text-muted/32 uppercase mt-0.5" style={{ fontSize: "9px", letterSpacing: "0.12em" }}>
+                      {formatPrice(s.from, s.currency)}
+                    </span>
+                    <span
+                      className="font-sans ml-1.5"
+                      style={{ fontSize: "9px", letterSpacing: "0.1em", color: "color-mix(in srgb, var(--color-muted) 38%, transparent)" }}
+                    >
                       / {s.unit}
-                    </p>
+                    </span>
                   </div>
                 </Link>
               </FadeIn>
             ))}
           </div>
 
-          <FadeIn delay={model.services.length * 100 + 80}>
-            <div className="mt-8 text-center">
+          <FadeIn delay={model.services.length * 80 + 60}>
+            <div className="mt-7 flex justify-end">
               <Link
                 href="/services"
-                className="link-underline font-sans uppercase text-muted/38"
-                style={{ fontSize: "9px", letterSpacing: "0.32em" }}
+                className="link-underline font-sans uppercase"
+                style={{ fontSize: "9px", letterSpacing: "0.32em", color: "color-mix(in srgb, var(--color-accent) 55%, transparent)" }}
               >
-                View all rates →
+                Full rate card →
               </Link>
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* ── 5. GALLERY — 3-col portrait grid ─────────────────────── */}
+      {/* ── 6. GALLERY MOSAIC — 1 tall portrait + 2 stacked ── */}
       {model.gallery.length >= 3 && (
-        <section className="section-pad pt-0">
+        <section
+          className="section-pad pt-0"
+          style={{ backgroundColor: "var(--color-surface)" }}
+        >
           <FadeIn>
-            <div className="content-width mb-8 flex items-center justify-between">
+            <div className="content-width flex items-center justify-between mb-7">
               <p
                 className="font-sans uppercase"
                 style={{ fontSize: "9px", letterSpacing: "0.55em", color: "var(--color-accent)" }}
@@ -300,63 +362,116 @@ export function BoudoirHome({
               </p>
               <Link
                 href="/gallery"
-                className="link-underline font-sans uppercase text-muted/38"
-                style={{ fontSize: "9px", letterSpacing: "0.3em" }}
+                className="link-underline font-sans uppercase"
+                style={{ fontSize: "9px", letterSpacing: "0.3em", color: "color-mix(in srgb, var(--color-accent) 50%, transparent)" }}
               >
                 View all →
               </Link>
             </div>
           </FadeIn>
 
-          <div className="content-width grid grid-cols-1 sm:grid-cols-3 gap-1">
-            {model.gallery.slice(0, 3).map((photo, i) => (
-              <FadeIn key={i} delay={i * 70}>
-                <div className="relative overflow-hidden group" style={{ aspectRatio: "2/3" }}>
-                  <Image
-                    src={photo.src}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-1900 group-hover:scale-[1.05]"
-                    style={{ objectPosition: "50% 18%" }}
-                    sizes="(max-width: 768px) 33vw, 33vw"
-                  />
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-600"
-                    style={{ backgroundColor: "rgba(11,11,12,0.15)" }}
-                  />
-                </div>
-              </FadeIn>
-            ))}
+          <div className="content-width grid grid-cols-2 gap-1" style={{ gridTemplateRows: "1fr 1fr" }}>
+            {/* Left: tall portrait spanning both rows */}
+            <FadeIn className="row-span-2">
+              <div className="relative overflow-hidden group h-full" style={{ minHeight: "480px" }}>
+                <Image
+                  src={model.gallery[0].src}
+                  alt=""
+                  fill
+                  className="object-cover transition-transform duration-2000 group-hover:scale-[1.04]"
+                  style={{ objectPosition: "55% 15%" }}
+                  sizes="50vw"
+                />
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{ backgroundColor: "rgba(11,11,12,0.12)" }}
+                />
+              </div>
+            </FadeIn>
+
+            {/* Right top */}
+            <FadeIn delay={70}>
+              <div className="relative overflow-hidden group" style={{ aspectRatio: "4/3" }}>
+                <Image
+                  src={model.gallery[1].src}
+                  alt=""
+                  fill
+                  className="object-cover transition-transform duration-2000 group-hover:scale-[1.04]"
+                  style={{ objectPosition: "50% 25%" }}
+                  sizes="50vw"
+                />
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{ backgroundColor: "rgba(11,11,12,0.12)" }}
+                />
+              </div>
+            </FadeIn>
+
+            {/* Right bottom */}
+            <FadeIn delay={140}>
+              <div className="relative overflow-hidden group" style={{ aspectRatio: "4/3" }}>
+                <Image
+                  src={model.gallery[2].src}
+                  alt=""
+                  fill
+                  className="object-cover transition-transform duration-2000 group-hover:scale-[1.04]"
+                  style={{ objectPosition: "50% 25%" }}
+                  sizes="50vw"
+                />
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  style={{ backgroundColor: "rgba(11,11,12,0.12)" }}
+                />
+              </div>
+            </FadeIn>
           </div>
         </section>
       )}
 
-      {/* ── 6. TESTIMONIAL — diamond ornament, warm surface ──────── */}
+      {/* ── 7. TESTIMONIAL — ghost initial, centered ── */}
       {testimonials && testimonials.length > 0 && (
-        <section className="section-pad" style={{ backgroundColor: "var(--color-surface)" }}>
-          <div className="content-width max-w-2xl mx-auto text-center">
+        <section className="section-pad relative overflow-hidden">
+          {/* Ghost initial behind the quote */}
+          <div
+            className="absolute inset-0 flex items-center justify-center select-none pointer-events-none"
+            aria-hidden
+          >
+            <span
+              className="font-display italic font-light leading-none"
+              style={{
+                fontSize: "clamp(14rem, 40vw, 32rem)",
+                color: "color-mix(in srgb, var(--color-accent) 4%, transparent)",
+                lineHeight: 1,
+              }}
+            >
+              {testimonials[0].quote.charAt(0)}
+            </span>
+          </div>
+
+          <div className="relative content-width max-w-2xl mx-auto text-center">
             <FadeIn>
-              <div className="flex items-center justify-center gap-5 mb-9">
+              {/* Ornamental divider */}
+              <div className="flex items-center justify-center gap-5 mb-10">
                 <div
                   className="h-px w-12"
-                  style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 26%, transparent))" }}
+                  style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
                 />
-                <span className="font-sans" style={{ color: "color-mix(in srgb, var(--color-accent) 32%, transparent)", fontSize: "8px" }}>◆</span>
+                <OrnamentalDot />
                 <div
                   className="h-px w-12"
-                  style={{ background: "linear-gradient(to left, transparent, color-mix(in srgb, var(--color-accent) 26%, transparent))" }}
+                  style={{ background: "linear-gradient(to left, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent))" }}
                 />
               </div>
 
               <p
-                className="font-display italic font-light text-fg/78 leading-[1.78] mb-8"
-                style={{ fontSize: "clamp(1.2rem, 2.4vw, 1.7rem)" }}
+                className="font-display italic font-light text-fg/80 leading-[1.75] mb-8"
+                style={{ fontSize: "clamp(1.2rem, 2.4vw, 1.75rem)" }}
               >
                 &ldquo;{testimonials[0].quote}&rdquo;
               </p>
 
-              <p className="font-sans uppercase text-muted/38" style={{ fontSize: "9px", letterSpacing: "0.42em" }}>
-                {testimonials[0].firstName} &nbsp;·&nbsp; {testimonials[0].city}
+              <p className="font-sans uppercase" style={{ fontSize: "9px", letterSpacing: "0.44em", color: "color-mix(in srgb, var(--color-muted) 40%, transparent)" }}>
+                {testimonials[0].firstName}&nbsp;&nbsp;·&nbsp;&nbsp;{testimonials[0].city}
               </p>
 
               {testimonials[1] && (
@@ -365,13 +480,13 @@ export function BoudoirHome({
                   style={{ borderTop: "1px solid color-mix(in srgb, var(--color-accent) 8%, transparent)" }}
                 >
                   <p
-                    className="font-display italic font-light text-muted/48 leading-relaxed mb-5"
-                    style={{ fontSize: "clamp(0.9rem, 1.6vw, 1.15rem)" }}
+                    className="font-display italic font-light leading-relaxed mb-5"
+                    style={{ fontSize: "clamp(0.9rem, 1.5vw, 1.15rem)", color: "color-mix(in srgb, var(--color-muted) 52%, transparent)" }}
                   >
                     &ldquo;{testimonials[1].quote}&rdquo;
                   </p>
-                  <p className="font-sans uppercase text-muted/28" style={{ fontSize: "9px", letterSpacing: "0.38em" }}>
-                    {testimonials[1].firstName} · {testimonials[1].city}
+                  <p className="font-sans uppercase" style={{ fontSize: "9px", letterSpacing: "0.38em", color: "color-mix(in srgb, var(--color-muted) 30%, transparent)" }}>
+                    {testimonials[1].firstName}&nbsp;·&nbsp;{testimonials[1].city}
                   </p>
                 </div>
               )}
@@ -380,64 +495,47 @@ export function BoudoirHome({
         </section>
       )}
 
-      {/* ── 7. CTA — soft name watermark, intimate centered ──────── */}
-      <section className="relative section-pad overflow-hidden">
-        <div
-          className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden"
-          aria-hidden
-        >
-          <span
-            className="font-display italic font-light whitespace-nowrap"
-            style={{
-              fontSize: "clamp(8rem, 26vw, 20rem)",
-              color: "color-mix(in srgb, var(--color-accent) 3.5%, transparent)",
-              letterSpacing: "0.06em",
-            }}
-          >
-            {model.name}
-          </span>
-        </div>
-
-        <div className="relative content-width max-w-lg mx-auto text-center">
+      {/* ── 8. CTA — horizontal split, display heading + buttons ── */}
+      <section
+        className="section-pad"
+        style={{ backgroundColor: "var(--color-surface)", borderTop: "1px solid color-mix(in srgb, var(--color-accent) 10%, transparent)" }}
+      >
+        <div className="content-width">
           <FadeIn>
-            <p
-              className="font-sans uppercase mb-7"
-              style={{ fontSize: "9px", letterSpacing: "0.58em", color: "var(--color-accent)" }}
-            >
-              By appointment only
-            </p>
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 md:gap-16">
+              {/* Left: ornament + heading */}
+              <div>
+                <div className="flex items-center gap-4 mb-6">
+                  <div
+                    className="h-px w-8"
+                    style={{ backgroundColor: "color-mix(in srgb, var(--color-accent) 35%, transparent)" }}
+                  />
+                  <p
+                    className="font-sans uppercase"
+                    style={{ fontSize: "9px", letterSpacing: "0.55em", color: "color-mix(in srgb, var(--color-accent) 55%, transparent)" }}
+                  >
+                    By appointment only
+                  </p>
+                </div>
+                <h2
+                  className="font-display italic font-light text-fg leading-none"
+                  style={{ fontSize: "clamp(3rem, 7vw, 6.5rem)", letterSpacing: "-0.025em" }}
+                >
+                  Let&apos;s meet.
+                </h2>
+              </div>
 
-            <h2
-              className="font-display italic font-light text-fg leading-tight mb-7"
-              style={{ fontSize: "clamp(3rem, 7vw, 6rem)" }}
-            >
-              Let&apos;s meet
-            </h2>
-
-            <div className="flex items-center justify-center gap-6 mb-9">
-              <div
-                className="h-px flex-1 max-w-20"
-                style={{ background: "linear-gradient(to right, transparent, color-mix(in srgb, var(--color-accent) 28%, transparent))" }}
-              />
-              <p
-                className="font-display italic font-light text-muted/48"
-                style={{ fontSize: "clamp(0.9rem, 1.3vw, 1rem)" }}
-              >
-                Reach out directly.
-              </p>
-              <div
-                className="h-px flex-1 max-w-20"
-                style={{ background: "linear-gradient(to left, transparent, color-mix(in srgb, var(--color-accent) 28%, transparent))" }}
-              />
+              {/* Right: CTA + location */}
+              <div className="flex flex-col gap-5 md:items-end md:pb-2">
+                <CTAButtons contact={model.contact} size="lg" />
+                <p
+                  className="font-sans uppercase"
+                  style={{ fontSize: "9px", letterSpacing: "0.38em", color: "color-mix(in srgb, var(--color-muted) 30%, transparent)" }}
+                >
+                  {model.availability} · {model.city}
+                </p>
+              </div>
             </div>
-
-            <div className="flex justify-center mb-9">
-              <CTAButtons contact={model.contact} size="lg" />
-            </div>
-
-            <p className="font-sans uppercase text-muted/22" style={{ fontSize: "9px", letterSpacing: "0.38em" }}>
-              {model.availability} · {model.city}
-            </p>
           </FadeIn>
         </div>
       </section>
