@@ -1,4 +1,4 @@
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 
 /** Roman numerals for Noir service numbering (up to 5) */
 export const ROMAN = ["I", "II", "III", "IV", "V"];
@@ -6,7 +6,7 @@ export const ROMAN = ["I", "II", "III", "IV", "V"];
 /** Vertical offset that clears the fixed nav + adds breathing room */
 export const TOP = "clamp(6rem, 14vh, 9rem)";
 
-export function NotOffered() {
+export function NotOffered({ model }: { model: ModelConfig }) {
   if (!model.notOffered?.length) return null;
   return (
     <div
@@ -23,7 +23,7 @@ export function NotOffered() {
         What I don&apos;t offer
       </p>
       <ul className="space-y-2">
-        {model.notOffered.map((item, i) => (
+        {model.notOffered!.map((item, i) => (
           <li key={i} className="flex items-start gap-2 font-sans text-sm text-muted/58">
             <span className="mt-0.5 text-muted/35">×</span>
             <span>{item}</span>

@@ -1,4 +1,7 @@
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 import { TEMPLATES } from "@/components/templates/registry";
 
-export const ServicesBlock = TEMPLATES[model.template].ServicesBlock;
+export function ServicesBlock({ model }: { model: ModelConfig }) {
+  const Block = TEMPLATES[model.template].ServicesBlock;
+  return <Block model={model} />;
+}

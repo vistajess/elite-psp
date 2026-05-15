@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { FadeIn } from "@/components/FadeIn";
 import { NotOffered } from "../shared";
 
-export function BoudoirServices() {
+export function BoudoirServices({ model }: { model: ModelConfig }) {
   return (
     <section className="section-pad">
       <div className="content-width">
@@ -47,7 +47,7 @@ export function BoudoirServices() {
           ))}
         </div>
         <FadeIn delay={model.services.length * 100 + 80}>
-          <NotOffered />
+          <NotOffered model={model} />
         </FadeIn>
       </div>
     </section>

@@ -15,5 +15,5 @@ export interface HomeProps {
 export interface TemplateComponents {
   Home:          ComponentType<HomeProps>;
   PageHeader:    ComponentType<PageHeaderProps>;
-  ServicesBlock: ComponentType;
+  ServicesBlock: ComponentType<{ model: ModelConfig }>;
 }

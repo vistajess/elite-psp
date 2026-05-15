@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { FadeIn } from "@/components/FadeIn";
 import { NotOffered } from "../shared";
 
-export function MinimalServices() {
+export function MinimalServices({ model }: { model: ModelConfig }) {
   return (
     <section className="section-pad">
       <div className="content-width">
@@ -70,7 +70,7 @@ export function MinimalServices() {
         ))}
 
         <FadeIn delay={model.services.length * 80 + 60}>
-          <NotOffered />
+          <NotOffered model={model} />
         </FadeIn>
       </div>
     </section>

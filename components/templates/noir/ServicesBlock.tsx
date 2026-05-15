@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { FadeIn } from "@/components/FadeIn";
 import { NotOffered, ROMAN } from "../shared";
 
-export function NoirServices() {
+export function NoirServices({ model }: { model: ModelConfig }) {
   return (
     <section className="section-pad" style={{ backgroundColor: "var(--color-surface)" }}>
       <div className="content-width">
@@ -65,7 +65,7 @@ export function NoirServices() {
         ))}
 
         <FadeIn delay={model.services.length * 110 + 80}>
-          <NotOffered />
+          <NotOffered model={model} />
         </FadeIn>
       </div>
     </section>

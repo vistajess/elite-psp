@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { model } from "@/lib/model";
+import type { ModelConfig } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { FadeIn } from "@/components/FadeIn";
 import { NotOffered } from "../shared";
 
-export function CoutureServices() {
+export function CoutureServices({ model }: { model: ModelConfig }) {
   return (
     <section>
       <FadeIn>
@@ -72,7 +72,7 @@ export function CoutureServices() {
 
       <FadeIn delay={model.services.length * 110 + 80}>
         <div style={{ paddingLeft: "max(1.5rem, calc(50vw - 600px))", paddingRight: "max(1.5rem, calc(50vw - 600px))", paddingTop: "var(--spacing-section)", paddingBottom: "var(--spacing-section)" }}>
-          <NotOffered />
+          <NotOffered model={model} />
         </div>
       </FadeIn>
     </section>

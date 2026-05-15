@@ -71,8 +71,11 @@ export const ModelConfigSchema = z.object({
     description: z.string().max(160),
     ogImage: z.string().optional(),
   }),
+  // Tiptap ProseMirror doc — present on model data from DB, absent on legacy file-based config
+  bioJson: z.unknown().optional(),
 });
 
 export type ModelConfig = z.infer<typeof ModelConfigSchema>;
 export type Service = z.infer<typeof ServiceSchema>;
 export type FAQItem = z.infer<typeof FAQItemSchema>;
+export type Testimonial = z.infer<typeof TestimonialSchema>;
