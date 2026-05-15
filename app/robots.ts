@@ -1,8 +1,13 @@
 import type { MetadataRoute } from "next";
-import { model } from "@/lib/model";
+import { headers } from "next/headers";
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = `https://${model.slug}.elite-psp.com`;
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const h = await headers();
+  const slug = h.get("x-model-slug");
+  const baseUrl = slug
+    ? `https://${slug}.elite-psp.com`
+    : "https://elite-psp.com";
+
   return {
     rules: [
       {

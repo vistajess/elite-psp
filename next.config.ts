@@ -5,11 +5,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
-        // Unsplash CDN — used for placeholder images during development.
-        // Remove when you've replaced with real photos in /public/models/<slug>/.
+        // Unsplash CDN — placeholder images; keep for dev/seed data
         protocol: "https",
         hostname: "images.unsplash.com",
         pathname: "/photo-*",
+      },
+      {
+        // Supabase Storage — uploaded model photos
+        protocol: "https",
+        hostname: "vplipqzmgtkvsykbtsrn.supabase.co",
+        pathname: "/storage/v1/**",
       },
     ],
   },
